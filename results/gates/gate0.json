@@ -1,0 +1,47 @@
+{
+  "gate": "gate0",
+  "title": "Benchmark and literature audit",
+  "passed": true,
+  "checks": [
+    {
+      "check": "HAM10000 class counts regenerated from metadata",
+      "status": "PASS",
+      "detail": "{'nv': 6705, 'mel': 1113, 'bkl': 1099, 'bcc': 514, 'akiec': 327, 'vasc': 142, 'df': 115}"
+    },
+    {
+      "check": "CheXpert evaluation set",
+      "status": "TODO",
+      "detail": "official 500-study test images are not in the public download; using the radiologist-labelled validation set split by patient (162 test / 40 dev images)"
+    },
+    {
+      "check": "LC25000 class counts regenerated",
+      "status": "PASS",
+      "detail": "{'lung_n': 5000, 'lung_aca': 5000, 'lung_scc': 5000, 'colon_n': 5000, 'colon_aca': 5000}"
+    },
+    {
+      "check": "ImageNet validation folder present",
+      "status": "SKIP",
+      "detail": "ImageNet not supplied - Gate 1 reproduction check will be skipped"
+    },
+    {
+      "check": "OpenAI CLIP ViT-B/16 weights load",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "BiomedCLIP weights load",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Key papers located and read",
+      "status": "MANUAL",
+      "detail": "tick this off yourself (Section 12 of the proposal)"
+    },
+    {
+      "check": "CheXpert data-use terms accepted",
+      "status": "MANUAL",
+      "detail": "Stanford AIMI terms of use"
+    }
+  ]
+}

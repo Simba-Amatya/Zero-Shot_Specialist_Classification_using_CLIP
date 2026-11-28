@@ -1,0 +1,17 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+pyyaml>=6.0
+pillow>=10.0
+tqdm>=4.66
+pytest>=8.0
+# --- real-model mode only (not needed for --demo) ---
+torch>=2.2
+torchvision>=0.17
+open_clip_torch>=2.24
+transformers>=4.40
+timm>=0.9
+ftfy
+regex
+huggingface_hub

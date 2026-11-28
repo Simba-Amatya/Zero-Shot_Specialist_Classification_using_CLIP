@@ -1,0 +1,32 @@
+{
+  "gate": "gate2",
+  "title": "Two models and the floor (Week-6 checkpoint)",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Prompt style S3 frozen on the development split; test split opened only after this point",
+      "status": "PASS",
+      "detail": "results/frozen_prompts.json frozen hash matches current prompts"
+    },
+    {
+      "check": "Families (a), (b), (c) run end to end on all specialties and all four prompt styles",
+      "status": "PASS",
+      "detail": "24/24 configurations + majority floor"
+    },
+    {
+      "check": "Accuracy / balanced-accuracy table complete for all configurations at natural prevalence",
+      "status": "PASS",
+      "detail": "results/gate2_natural_table.csv"
+    },
+    {
+      "check": "BiomedCLIP reproduces its published zero-shot LC25000 result",
+      "status": "TODO",
+      "detail": "measured lung3=0.7377, colon2=0.8873. Fill gates.biomedclip_lc25000.published in config.yaml from the BiomedCLIP paper, then re-run."
+    },
+    {
+      "check": "Repository link submitted with the table and the Phase 1 control outputs",
+      "status": "MANUAL",
+      "detail": "submit your repo URL + results/gate2_natural_table.csv + results/gates/gate1.md"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+model,specialty,routing_acc,diag_acc_if_routed,diag_acc_if_misrouted,n_misrouted,corr
+clip_b16,derm,0.83,0.8975903614457831,0.8352941176470589,170,0.07391359680186013
+clip_b16,chexpert,1.0,0.7976,,0,
+clip_b16,lc,0.996,0.7208835341365462,0.5,4,0.031051153874618626
+biomedclip,derm,1.0,0.819,,0,
+biomedclip,chexpert,1.0,0.36640000000000006,,0,
+biomedclip,lc,1.0,0.927,,0,

@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Zero-Shot Specialist Classification using CLIP  -  master configuration
+# ---------------------------------------------------------------------------
+seed: 1234
+
+paths:
+  data_root: data          # relative to project root (or absolute)
+  cache_dir: cache         # embeddings + metadata (demo uses cache_demo)
+  results_dir: results     # tables, figures, gate reports (demo uses results_demo)
+
+datasets:
+  ham10000:
+    dir: ham10000          # contains HAM10000_metadata.csv + image folders
+    dev_frac: 0.2          # grouped by lesion_id
+    expected_counts: {nv: 6705, mel: 1113, bkl: 1099, bcc: 514, akiec: 327, vasc: 142, df: 115}
+  chexpert:
+    dir: chexpert
+    valid_csv: valid.csv            # official validation set  -> development split
+    test_csv: groundtruth.csv       # official 500-study radiologist test labels -> test split (needs the test IMAGES)
+    expected_test_studies: 500
+    test_source: auto               # auto | official | valid_split. The 500 test images are NOT in the public download, so
+                                    # 'auto' falls back to splitting valid.csv (200 radiologist-labelled studies) by patient
+    valid_split_dev_frac: 0.2       # dev share when valid_split is used
+  lc25000:
+    dir: lc25000
+    dev_frac: 0.2
+    expected_per_class: 5000
+  imagenet:
+    dir: imagenet/val               # val/<wnid>/*.JPEG
+    n_images: 50000                 # lower (e.g. 10000) for a faster Gate 1
+    enabled: true                   # false => skip the Gate-1 ImageNet reproduction check (run.py sets this if you skip ImageNet)
+
+models:
+  clip_b16:
+    label: "OpenAI CLIP ViT-B/16"
+    open_clip_name: ViT-B-16
+    pretrained: openai
+    context_length: 77
+  biomedclip:
+    label: "BiomedCLIP"
+    open_clip_name: "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+    pretrained: null
+    context_length: 256
+  # stretch arm (only if Gate 2 passes with time in hand) - needs a custom loader, see README
+  # pmc_clip: {...}
+
+analysis:
+  prompt_styles: [S1, S2, S3, S4]
+  prevalence_levels: [0.01, 0.05, 0.10, 0.50]
+  bootstrap_n: 1000
+  ci: 0.95
+  n_permutations: 50       # label-permutation control: random derangements per config
+  n_noise_images: 20
+  oos_n: 2000              # ImageNet images used as out-of-specialty input
+  routing_n: 1000          # images per specialty for routing test
+  figure_style: S4         # style used for single-style figures
+  ece_bins: 10
+  failure_k: 3             # image pairs saved per direction
+
+gates:
+  imagenet: {expected_acc: 0.683, tol: 0.01}      # CLIP ViT-B/16 ImageNet zero-shot (80 templates) - VERIFY against paper/open_clip table
+  biomedclip_lc25000:
+    published_style: S2     # the prompt style that corresponds to the published prompts
+    published: {lung3: null, colon2: null}         # FILL IN from the BiomedCLIP paper (accuracy, 0-1). null => gate shows TODO
+    tol: 0.02
+  strict_counts: true        # true: class counts must equal the published ones (Gate 0/1 FAIL otherwise); run.py sets false if you accept a differing copy
+  label_permutation_tol: 0.05
+  rank_corr_threshold: 0.5   # pre-registered: rho < 0.5 at prevalence <= 10%
+
+demo:                       # synthetic-data sizes (never used in real mode)
+  n_ham: 3000
+  n_lc: 2500
+  n_chexpert_test: 500
+  n_chexpert_dev: 234
+  n_oos: 1000
+  dim: 64
+  bootstrap_n: 300

@@ -1,0 +1,47 @@
+{
+  "gate": "gate1",
+  "title": "Harness and negative controls",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Metric unit tests pass on hand-computed toy confusion matrices",
+      "status": "PASS",
+      "detail": "14 passed in 2.06s"
+    },
+    {
+      "check": "Reweighting at natural prevalence == unweighted; Eq. 2 == weighted accuracy",
+      "status": "PASS",
+      "detail": "max abs error = 4.44e-16"
+    },
+    {
+      "check": "Eq. 3 matches brute-force reweighting and resampling",
+      "status": "PASS",
+      "detail": "pi*=0.0974 vs numeric crossing=0.0984; MC Acc(10%)=0.9030 vs Eq.2=0.9029"
+    },
+    {
+      "check": "Label-permutation control falls to chance or below (pilot, dev split)",
+      "status": "PASS",
+      "detail": "24 configs; worst permuted balanced accuracy = 0.500"
+    },
+    {
+      "check": "Class counts match the proposal's 'verify' items",
+      "status": "SKIP",
+      "detail": "synthetic demo data has different sizes"
+    },
+    {
+      "check": "Majority-class floor equals the largest class share",
+      "status": "PASS",
+      "detail": "floor accuracy 0.6743 = largest share 0.6743"
+    },
+    {
+      "check": "Blank-image control runs; predicted-class distribution recorded",
+      "status": "PASS",
+      "detail": "272 rows -> results/gate1_blank_pilot.csv"
+    },
+    {
+      "check": "CLIP pipeline reproduces published ImageNet zero-shot accuracy",
+      "status": "SKIP",
+      "detail": "demo mode (no ImageNet)"
+    }
+  ]
+}

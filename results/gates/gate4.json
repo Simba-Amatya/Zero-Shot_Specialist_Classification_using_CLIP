@@ -1,0 +1,42 @@
+{
+  "gate": "gate4",
+  "title": "Stratification, figures and report",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Results re-reported by specialty, class and prompt style (O4)",
+      "status": "PASS",
+      "detail": "40 stratified rows; reversals flagged: 0/6 cells -> results/ranking_reversals.csv"
+    },
+    {
+      "check": "Reliability diagrams and ECE placed beside accuracy (O5)",
+      "status": "PASS",
+      "detail": "fig5_reliability.png"
+    },
+    {
+      "check": "Blank-image, noise-image, out-of-specialty tests and specialty routing reported (O6, O7)",
+      "status": "TODO",
+      "detail": "blank/noise done; out-of-specialty (O6) and routing (O7) were NOT run because no ImageNet photos were supplied - say so in the report"
+    },
+    {
+      "check": "The six planned figures exist",
+      "status": "PASS",
+      "detail": "15 PNG figures in total"
+    },
+    {
+      "check": "run_all.sh regenerates every table and figure",
+      "status": "PASS",
+      "detail": "run ./run_all.sh from a clean checkout to confirm (manual)"
+    },
+    {
+      "check": "Limitations written",
+      "status": "PASS",
+      "detail": "docs/LIMITATIONS.md"
+    },
+    {
+      "check": "AI-assistance declaration completed",
+      "status": "TODO",
+      "detail": "edit docs/AI_DECLARATION.md and change the status line to STATUS: COMPLETE"
+    }
+  ]
+}

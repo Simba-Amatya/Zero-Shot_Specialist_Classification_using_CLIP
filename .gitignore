@@ -1,0 +1,36 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Downloaded datasets
+dataset/
+data/
+
+# Model weights and checkpoints
+checkpoints/
+weights/
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Temporary caches
+cache/
+cache_demo/
+.cache/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local machine settings
+.vscode/
+.zsc_last_paths.json
+
+# Temporary files
+*.log
+.DS_Store

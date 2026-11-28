@@ -1,0 +1,52 @@
+{
+  "gate": "gate1",
+  "title": "Harness and negative controls",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Metric unit tests pass on hand-computed toy confusion matrices",
+      "status": "PASS",
+      "detail": "16 passed in 1.17s"
+    },
+    {
+      "check": "Reweighting at natural prevalence == unweighted; Eq. 2 == weighted accuracy",
+      "status": "PASS",
+      "detail": "max abs error = 3.22e-15"
+    },
+    {
+      "check": "Eq. 3 matches brute-force reweighting and resampling",
+      "status": "PASS",
+      "detail": "pi*=0.2837 vs numeric crossing=0.2843; MC Acc(10%)=0.7645 vs Eq.2=0.7656"
+    },
+    {
+      "check": "Label-permutation control falls to chance or below (pilot, dev split)",
+      "status": "PASS",
+      "detail": "24 configs; worst permuted balanced accuracy = 0.514"
+    },
+    {
+      "check": "CheXpert evaluation set",
+      "status": "TODO",
+      "detail": "official 500-study test images unavailable; using 162 test images from the radiologist-labelled validation set (patient-grouped split). Report this deviation."
+    },
+    {
+      "check": "Class counts match the proposal's 'verify' items",
+      "status": "PASS",
+      "detail": "all counts match"
+    },
+    {
+      "check": "Majority-class floor equals the largest class share",
+      "status": "PASS",
+      "detail": "floor accuracy 0.6695 = largest share 0.6695"
+    },
+    {
+      "check": "Blank-image control runs; predicted-class distribution recorded",
+      "status": "PASS",
+      "detail": "272 rows -> results/gate1_blank_pilot.csv"
+    },
+    {
+      "check": "CLIP pipeline reproduces published ImageNet zero-shot accuracy",
+      "status": "SKIP",
+      "detail": "ImageNet was not supplied - this sanity check of the CLIP preprocessing was skipped"
+    }
+  ]
+}

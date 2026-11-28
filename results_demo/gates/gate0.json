@@ -1,0 +1,27 @@
+{
+  "gate": "gate0",
+  "title": "Benchmark and literature audit",
+  "passed": true,
+  "checks": [
+    {
+      "check": "derm: synthetic metadata + embeddings written",
+      "status": "PASS",
+      "detail": "2978 rows, splits {'test': 2395, 'dev': 583}"
+    },
+    {
+      "check": "lc: synthetic metadata + embeddings written",
+      "status": "PASS",
+      "detail": "2500 rows, splits {'test': 2000, 'dev': 500}"
+    },
+    {
+      "check": "chexpert: synthetic metadata + embeddings written",
+      "status": "PASS",
+      "detail": "734 rows, splits {'test': 500, 'dev': 234}"
+    },
+    {
+      "check": "Literature, access, real weights",
+      "status": "SKIP",
+      "detail": "demo mode"
+    }
+  ]
+}

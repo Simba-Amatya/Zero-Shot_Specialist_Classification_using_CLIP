@@ -1,0 +1,7 @@
+metric,prev,across,best_by_cell,reversal
+wcr,natural,specialty,"{'chexpert': 'biomedclip', 'derm': 'biomedclip', 'lc': 'biomedclip'}",False
+wcr,natural,style,"{'S1': 'biomedclip', 'S2': 'biomedclip', 'S3': 'biomedclip', 'S4': 'biomedclip'}",False
+acc,10%,specialty,"{'chexpert': 'biomedclip', 'derm': 'biomedclip', 'lc': 'biomedclip'}",False
+acc,10%,style,"{'S1': 'biomedclip', 'S2': 'biomedclip', 'S3': 'biomedclip', 'S4': 'biomedclip'}",False
+acc,natural,specialty,"{'chexpert': 'biomedclip', 'derm': 'biomedclip', 'lc': 'biomedclip'}",False
+acc,natural,style,"{'S1': 'biomedclip', 'S2': 'biomedclip', 'S3': 'biomedclip', 'S4': 'biomedclip'}",False
